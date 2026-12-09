@@ -504,6 +504,7 @@ html:has(dialog[open]){overflow:hidden}
           <input id="f-ok" type="checkbox" name="consentimiento" required>
           <label for="f-ok">Acepto que mis datos se usen para responderme y he leído la <a href="#privacidad" data-dialog="privacidad">política de privacidad</a>.</label>
         </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         <div class="form-foot">
           <button class="btn btn--signal" type="submit">Enviar y pedir hora</button>
           <span class="mono" style="color:#c9cebb">Los campos con <span class="req" aria-hidden="true">*</span> son obligatorios</span>
@@ -750,7 +751,37 @@ html:has(dialog[open]){overflow:hidden}
   });
 
   /* formulario: envío con estado accesible, con respaldo nativo */
-  /* el formulario se envía de forma nativa a Web3Forms y vuelve a /gracias.html */
+  /* envío a Web3Forms: intenta por fetch (sin salir de la página) y, si falla, usa el envío nativo */
+  var form = document.getElementById('form-contacto'), status = document.getElementById('form-status');
+  if (form && window.fetch && window.FormData) {
+    form.addEventListener('submit', function(ev){
+      if (form.elements['botcheck'] && form.elements['botcheck'].checked) { ev.preventDefault(); return; }
+      ev.preventDefault();
+      var datos = {};
+      new FormData(form).forEach(function(v,k){ datos[k] = v; });
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      if (status) { status.setAttribute('data-state',''); status.textContent = 'Enviando…'; }
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var corte = ctrl ? setTimeout(function(){ ctrl.abort(); }, 12000) : null;
+      fetch('https://api.web3forms.com/submit', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify(datos),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); }).then(function(d){
+        if (corte) clearTimeout(corte);
+        if (!d || d.success === false) throw new Error('respuesta');
+        form.reset();
+        if (status) { status.setAttribute('data-state','ok'); status.textContent = 'Listo. Recibimos tu mensaje y te contactaremos a la brevedad.'; }
+        if (btn) btn.disabled = false;
+      }).catch(function(){
+        if (corte) clearTimeout(corte);
+        if (status) status.textContent = 'Enviando por la vía alternativa…';
+        form.submit();
+      });
+    });
+  }
 })();
 </script>
 </body>
