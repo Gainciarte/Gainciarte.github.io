@@ -142,7 +142,8 @@ section{padding:clamp(2.75rem,7vw,5.5rem) 0}
 /* services list */
 .svc-bg{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
-.svc-item{border-bottom:1px solid var(--line);padding:1.5rem 1.6rem 1.5rem 0}
+.svc-item{border-bottom:1px solid var(--line);padding:1.5rem 1.6rem 1.5rem 0;display:flex;flex-direction:column}
+.svc-item .open{margin-top:auto;align-self:flex-start}
 .svc-item:nth-child(even){padding-left:1.6rem;border-left:1px solid var(--line)}
 .svc-item h3{margin-bottom:.35rem}
 .svc-item p{font-size:.94rem;color:var(--muted);margin-bottom:.9rem}
@@ -258,7 +259,11 @@ html:has(dialog[open]){overflow:hidden}
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Dashboards para toma de decisiones"}},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Asistentes de IA para tu equipo"}},
       {"@type":"Offer","itemOffered":{"@type":"Service","name":"Microsoft 365 y colaboración"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Seguridad y continuidad operativa"}}
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Seguridad y continuidad operativa"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Automatización e integraciones"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Capacitación para equipos"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Documentación de procesos y manuales"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Diseño y renovación web"}}
     ]
   }
 }
@@ -389,6 +394,26 @@ html:has(dialog[open]){overflow:hidden}
           <h3>Seguridad y continuidad operativa</h3>
           <p>Doble factor, contraseñas, respaldos y filtrado DNS; equipos lentos que se ordenan en vez de reemplazarse. Lo mínimo para que un incidente no detenga la operación.</p>
           <button class="link-plain open" type="button" data-dialog="d-svc-6">Ver alcance</button>
+        </article>
+        <article class="svc-item">
+          <h3>Automatización e integraciones</h3>
+          <p>Conectamos las herramientas que ya usan (Microsoft 365, formularios, planillas, ERP) para que la información pase de una a otra sin intervención. n8n, Make o Power Automate, según lo que tengan.</p>
+          <button class="link-plain open" type="button" data-dialog="d-svc-7">Ver alcance</button>
+        </article>
+        <article class="svc-item">
+          <h3>Capacitación para equipos</h3>
+          <p>Talleres prácticos sobre las herramientas que ya usan: Excel, Power BI, Microsoft 365, Copilot y automatización, con ejercicios hechos sobre sus propios datos.</p>
+          <button class="link-plain open" type="button" data-dialog="d-svc-8">Ver alcance</button>
+        </article>
+        <article class="svc-item">
+          <h3>Documentación de procesos y manuales</h3>
+          <p>Levantamos cómo se hace hoy cada proceso crítico y lo dejamos escrito: pasos, responsables, controles y formatos. Sirve para capacitar, auditar y no depender de una sola persona.</p>
+          <button class="link-plain open" type="button" data-dialog="d-svc-9">Ver alcance</button>
+        </article>
+        <article class="svc-item">
+          <h3>Diseño y renovación web</h3>
+          <p>Sitios claros y rápidos, pensados para que el visitante haga lo que importa: escribir o comprar. Diseño propio, con dominio, hosting y formulario incluidos en el alcance.</p>
+          <button class="link-plain open" type="button" data-dialog="d-svc-10">Ver alcance</button>
         </article>
       </div>
       <div class="svc-more reveal">
@@ -657,6 +682,90 @@ html:has(dialog[open]){overflow:hidden}
   </div>
 </dialog>
 
+
+<dialog id="d-svc-7" aria-labelledby="t-svc-7">
+  <div class="dlg-head">
+    <div><h3 id="t-svc-7">Automatización e integraciones</h3><p>Herramientas que se hablan entre sí</p></div>
+    <button class="dlg-close" type="button" aria-label="Cerrar">×</button>
+  </div>
+  <div class="dlg-body">
+    <h4>Qué incluye</h4>
+    <ul>
+      <li>Mapa de los flujos actuales y de dónde se pierde tiempo entre una herramienta y otra.</li>
+      <li>Una a tres integraciones funcionando, con los datos que ya usan.</li>
+      <li>Manejo de errores y aviso cuando algo falla, no solo el camino feliz.</li>
+      <li>Documentación y traspaso para que el equipo pueda pedir cambios sin depender de nosotros.</li>
+    </ul>
+    <h4>Qué necesitamos de ti</h4>
+    <p>Accesos de prueba a las herramientas involucradas y una persona que conozca el proceso de punta a punta.</p>
+    <h4>Plazo estimado</h4>
+    <p>De dos a cuatro semanas por integración.</p>
+    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
+  </div>
+</dialog>
+
+<dialog id="d-svc-8" aria-labelledby="t-svc-8">
+  <div class="dlg-head">
+    <div><h3 id="t-svc-8">Capacitación para equipos</h3><p>Talleres con sus propios datos</p></div>
+    <button class="dlg-close" type="button" aria-label="Cerrar">×</button>
+  </div>
+  <div class="dlg-body">
+    <h4>Qué incluye</h4>
+    <ul>
+      <li>Diagnóstico de nivel por rol: qué sabe hoy cada área y qué necesita para el trabajo diario.</li>
+      <li>Programa de sesiones de dos horas, remotas o en terreno, con ejercicios sobre sus archivos reales.</li>
+      <li>Material de apoyo y guía de referencia para consultar después.</li>
+      <li>Cierre con una evaluación práctica y un resumen de lo aprendido por persona.</li>
+    </ul>
+    <h4>Qué necesitamos de ti</h4>
+    <p>La lista de participantes con su rol, acceso a datos de ejemplo y una sala o conexión estable.</p>
+    <h4>Plazo estimado</h4>
+    <p>De dos a cuatro semanas, según cantidad de sesiones y grupos.</p>
+    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
+  </div>
+</dialog>
+
+<dialog id="d-svc-9" aria-labelledby="t-svc-9">
+  <div class="dlg-head">
+    <div><h3 id="t-svc-9">Documentación de procesos y manuales</h3><p>El conocimiento queda en la empresa</p></div>
+    <button class="dlg-close" type="button" aria-label="Cerrar">×</button>
+  </div>
+  <div class="dlg-body">
+    <h4>Qué incluye</h4>
+    <ul>
+      <li>Mapa de los procesos críticos y de quién responde por cada uno.</li>
+      <li>Un manual por proceso: pasos, controles, formatos y criterios de aceptación.</li>
+      <li>Checklists y formularios listos para usar en la operación diaria.</li>
+      <li>Una versión corta para el equipo, sin lenguaje técnico.</li>
+    </ul>
+    <h4>Qué necesitamos de ti</h4>
+    <p>Una persona por proceso para entrevistar y acceso a los formatos que usan hoy.</p>
+    <h4>Plazo estimado</h4>
+    <p>De tres a seis semanas, según cuántos procesos entren en el alcance.</p>
+    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
+  </div>
+</dialog>
+
+<dialog id="d-svc-10" aria-labelledby="t-svc-10">
+  <div class="dlg-head">
+    <div><h3 id="t-svc-10">Diseño y renovación web</h3><p>Sitios que explican y convierten</p></div>
+    <button class="dlg-close" type="button" aria-label="Cerrar">×</button>
+  </div>
+  <div class="dlg-body">
+    <h4>Qué incluye</h4>
+    <ul>
+      <li>Estructura y textos definidos antes de diseñar: qué se dice y en qué orden.</li>
+      <li>Diseño propio, sin plantillas genéricas, y desarrollo estático rápido.</li>
+      <li>Dominio, hosting y certificado; formulario y página de agradecimiento.</li>
+      <li>SEO técnico básico, vista previa para redes y medición sin cookies.</li>
+    </ul>
+    <h4>Qué necesitamos de ti</h4>
+    <p>El material del negocio (logo, fotos, textos si existen) y una persona que apruebe contenidos.</p>
+    <h4>Plazo estimado</h4>
+    <p>De tres a cinco semanas, desde la aprobación de la estructura.</p>
+    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
+  </div>
+</dialog>
 
 <!-- diálogos de planes -->
 
