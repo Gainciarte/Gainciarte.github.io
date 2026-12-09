@@ -464,33 +464,35 @@ html:has(dialog[open]){overflow:hidden}
         <h2 id="h-contact">Conversemos sobre lo que necesita tu empresa</h2>
         <p>Completa el formulario en dos minutos. La respuesta la entrega nuestro equipo, con una hora concreta para conversar y, cuando corresponde, una primera idea de enfoque.</p>
       </div>
-      <form class="form reveal" id="form-contacto" action="https://formsubmit.co/gustavoainciarte@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Contacto desde espersolutions.cl">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form class="form reveal" id="form-contacto" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="521d63e0-d9dc-45f1-9794-3b1af7a8d543">
+        <input type="hidden" name="subject" value="Nuevo contacto desde espersolutions.cl">
+        <input type="hidden" name="from_name" value="Sitio Esper Solutions">
+        <input type="hidden" name="redirect" value="https://gainciarte.github.io/gracias.html">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field">
           <label for="f-nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
+          <input id="f-nombre" name="name" type="text" autocomplete="name" required>
         </div>
         <div class="field">
           <label for="f-empresa">Empresa</label>
-          <input id="f-empresa" name="empresa" type="text" autocomplete="organization">
+          <input id="f-empresa" name="company" type="text" autocomplete="organization">
         </div>
         <div class="field">
           <label for="f-correo">Correo <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
+          <input id="f-correo" name="email" type="email" autocomplete="email" inputmode="email" required>
         </div>
         <div class="field">
           <label for="f-fono">WhatsApp (opcional)</label>
-          <input id="f-fono" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+56 9 ...">
+          <input id="f-fono" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+56 9 ...">
         </div>
         <div class="field field--full">
           <label for="f-problema">¿Qué proceso necesita mejorar? <span class="req" aria-hidden="true">*</span></label>
-          <textarea id="f-problema" name="problema" required placeholder="Por ejemplo: el cierre de mes exige consolidar ventas de dos planillas y toma dos días."></textarea>
+          <textarea id="f-problema" name="message" required placeholder="Por ejemplo: el cierre de mes exige consolidar ventas de dos planillas y toma dos días."></textarea>
         </div>
         <div class="field field--full">
           <label for="f-tamano">Tamaño del equipo (opcional)</label>
-          <select id="f-tamano" name="equipo">
+          <select id="f-tamano" name="team">
             <option value="">Prefiero no decirlo</option>
             <option>1 a 5 personas</option>
             <option>6 a 20 personas</option>
@@ -506,7 +508,6 @@ html:has(dialog[open]){overflow:hidden}
           <button class="btn btn--signal" type="submit">Enviar y pedir hora</button>
           <span class="mono" style="color:#c9cebb">Los campos con <span class="req" aria-hidden="true">*</span> son obligatorios</span>
         </div>
-        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -749,45 +750,7 @@ html:has(dialog[open]){overflow:hidden}
   });
 
   /* formulario: envío con estado accesible, con respaldo nativo */
-  var form = document.getElementById('form-contacto'), status = document.getElementById('form-status');
-  if (form && window.fetch) {
-    form.addEventListener('submit', function(ev){
-      if (form.elements['_honey'] && form.elements['_honey'].value) { ev.preventDefault(); return; }
-      ev.preventDefault();
-      status.setAttribute('data-state','');
-      status.textContent = 'Enviando…';
-      var btn = form.querySelector('button[type="submit"]');
-      if (btn) btn.disabled = true;
-      var lento = setTimeout(function(){
-        if (status.getAttribute('data-state') === '') status.textContent = 'Enviando… está tardando unos segundos, no cierres esta página.';
-      }, 6000);
-      var ctrl = ('AbortController' in window) ? new AbortController() : null;
-      var corte = ctrl ? setTimeout(function(){ ctrl.abort(); }, 70000) : null;
-      fetch('https://formsubmit.co/ajax/gustavoainciarte@gmail.com', {
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-        signal: ctrl ? ctrl.signal : undefined
-      }).then(function(r){ return r.json(); }).then(function(d){
-        clearTimeout(lento); if (corte) clearTimeout(corte);
-        if (d && d.success === 'false' && /Activation/i.test(d.message || '')) {
-          status.setAttribute('data-state','err');
-          status.textContent = 'El formulario aún no está activado. Escríbenos por correo mientras lo resolvemos.';
-          if (btn) btn.disabled = false;
-          return;
-        }
-        form.reset();
-        status.setAttribute('data-state','ok');
-        status.textContent = 'Listo. Recibimos tu mensaje y te contactaremos a la brevedad.';
-        if (btn) btn.disabled = false;
-      }).catch(function(){
-        clearTimeout(lento); if (corte) clearTimeout(corte);
-        status.setAttribute('data-state','err');
-        status.textContent = 'No pudimos enviarlo. Intenta de nuevo en un momento o escríbenos por correo.';
-        if (btn) btn.disabled = false;
-      });
-    });
-  }
+  /* el formulario se envía de forma nativa a Web3Forms y vuelve a /gracias.html */
 })();
 </script>
 </body>
