@@ -464,7 +464,11 @@ html:has(dialog[open]){overflow:hidden}
         <h2 id="h-contact">Conversemos sobre lo que necesita tu empresa</h2>
         <p>Completa el formulario en dos minutos. La respuesta la entrega nuestro equipo, con una hora concreta para conversar y, cuando corresponde, una primera idea de enfoque.</p>
       </div>
-      <form class="form reveal" id="form-contacto" action="https://api.web3forms.com/submit" method="POST">
+      <form class="form reveal" id="form-contacto" action="https://formsubmit.co/gustavoainciarte@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nuevo contacto desde espersolutions.cl">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="access_key" value="521d63e0-d9dc-45f1-9794-3b1af7a8d543">
         <input type="hidden" name="subject" value="Nuevo contacto desde espersolutions.cl">
         <input type="hidden" name="from_name" value="Sitio Esper Solutions">
@@ -472,27 +476,27 @@ html:has(dialog[open]){overflow:hidden}
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field">
           <label for="f-nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-nombre" name="name" type="text" autocomplete="name" required>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
         </div>
         <div class="field">
           <label for="f-empresa">Empresa</label>
-          <input id="f-empresa" name="company" type="text" autocomplete="organization">
+          <input id="f-empresa" name="empresa" type="text" autocomplete="organization">
         </div>
         <div class="field">
           <label for="f-correo">Correo <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-correo" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
         </div>
         <div class="field">
           <label for="f-fono">WhatsApp (opcional)</label>
-          <input id="f-fono" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+56 9 ...">
+          <input id="f-fono" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+56 9 ...">
         </div>
         <div class="field field--full">
           <label for="f-problema">¿Qué proceso necesita mejorar? <span class="req" aria-hidden="true">*</span></label>
-          <textarea id="f-problema" name="message" required placeholder="Por ejemplo: el cierre de mes exige consolidar ventas de dos planillas y toma dos días."></textarea>
+          <textarea id="f-problema" name="problema" required placeholder="Por ejemplo: el cierre de mes exige consolidar ventas de dos planillas y toma dos días."></textarea>
         </div>
         <div class="field field--full">
           <label for="f-tamano">Tamaño del equipo (opcional)</label>
-          <select id="f-tamano" name="team">
+          <select id="f-tamano" name="equipo">
             <option value="">Prefiero no decirlo</option>
             <option>1 a 5 personas</option>
             <option>6 a 20 personas</option>
@@ -751,27 +755,36 @@ html:has(dialog[open]){overflow:hidden}
   });
 
   /* formulario: envío con estado accesible, con respaldo nativo */
-  /* envío a Web3Forms: intenta por fetch (sin salir de la página) y, si falla, usa el envío nativo */
+  /* envío: primero Web3Forms (rápido); si falla o no responde, el formulario va a FormSubmit (sin límite) */
   var form = document.getElementById('form-contacto'), status = document.getElementById('form-status');
+  var CLAVE = '521d63e0-d9dc-45f1-9794-3b1af7a8d543';
   if (form && window.fetch && window.FormData) {
     form.addEventListener('submit', function(ev){
-      if (form.elements['botcheck'] && form.elements['botcheck'].checked) { ev.preventDefault(); return; }
+      if (form.elements['_honey'] && form.elements['_honey'].value) { ev.preventDefault(); return; }
       ev.preventDefault();
-      var datos = {};
-      new FormData(form).forEach(function(v,k){ datos[k] = v; });
+      var d = {};
+      new FormData(form).forEach(function(v,k){ d[k] = v; });
+      var carga = {
+        access_key: CLAVE,
+        subject: 'Nuevo contacto desde el sitio',
+        from_name: 'Sitio Esper Solutions',
+        name: d.nombre || '', email: d.correo || '', phone: d.whatsapp || '',
+        company: d.empresa || '', message: d.problema || '', team: d.equipo || '',
+        consentimiento: d.consentimiento || ''
+      };
       var btn = form.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
       if (status) { status.setAttribute('data-state',''); status.textContent = 'Enviando…'; }
       var ctrl = ('AbortController' in window) ? new AbortController() : null;
-      var corte = ctrl ? setTimeout(function(){ ctrl.abort(); }, 12000) : null;
+      var corte = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
       fetch('https://api.web3forms.com/submit', {
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body: JSON.stringify(datos),
+        body: JSON.stringify(carga),
         signal: ctrl ? ctrl.signal : undefined
-      }).then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); }).then(function(d){
+      }).then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); }).then(function(res){
         if (corte) clearTimeout(corte);
-        if (!d || d.success === false) throw new Error('respuesta');
+        if (!res || res.success === false) throw new Error('respuesta');
         form.reset();
         if (status) { status.setAttribute('data-state','ok'); status.textContent = 'Listo. Recibimos tu mensaje y te contactaremos a la brevedad.'; }
         if (btn) btn.disabled = false;
