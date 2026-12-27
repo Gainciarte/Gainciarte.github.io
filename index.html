@@ -907,8 +907,11 @@ html:has(dialog[open]){overflow:hidden}
         if (btn) btn.disabled = false;
       }).catch(function(){
         if (corte) clearTimeout(corte);
-        if (status) status.textContent = 'Enviando por la vía alternativa…';
-        form.submit();
+        if (status) {
+          status.setAttribute('data-state','err');
+          status.textContent = 'No pudimos enviar tu mensaje. Tu texto sigue aquí: inténtalo de nuevo en unos minutos.';
+        }
+        if (btn) btn.disabled = false;
       });
     });
   }
