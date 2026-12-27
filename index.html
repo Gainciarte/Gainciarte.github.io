@@ -149,7 +149,9 @@ section{padding:clamp(2.75rem,7vw,5.5rem) 0}
 .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
 .svc-item{border-bottom:1px solid var(--line);padding:1.5rem 1.6rem 1.5rem 0;display:flex;flex-direction:column}
 .svc-item .open{margin-top:auto;align-self:flex-start}
-.svc-item:nth-child(even){padding-left:1.6rem;border-left:1px solid var(--line)}
+.svc-item--right{padding-left:1.6rem;border-left:1px solid var(--line)}
+.svc-item--wide{grid-column:1/-1;padding-left:0;border-left:0}
+.svc-group{grid-column:1/-1;max-width:none;margin:0;padding:1.3rem 0 .55rem;border-bottom:1px solid var(--line);font:500 .8rem/1.2 var(--mono);letter-spacing:.04em;color:var(--muted)}
 .svc-item h3{margin-bottom:.35rem}
 .svc-item p{font-size:.94rem;color:var(--muted);margin-bottom:.9rem}
 .svc-item .open{font-size:.9rem}
@@ -157,7 +159,7 @@ section{padding:clamp(2.75rem,7vw,5.5rem) 0}
 .svc-item--own h3{max-width:44ch}
 .svc-more{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:1.5rem;margin-top:-1px}
 .svc-more p{margin:0;font-size:.95rem;color:var(--muted);max-width:62ch}
-@media (max-width:760px){.svc{grid-template-columns:1fr}.svc-item,.svc-item:nth-child(even){padding-left:0;border-left:0}}
+@media (max-width:760px){.svc{grid-template-columns:1fr}.svc-item,.svc-item--right{padding-left:0;border-left:0}}
 
 /* steps */
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2.5vw,2rem);border-top:2px solid var(--ink);padding-top:1.5rem}
@@ -215,6 +217,7 @@ dialog{
   border:1px solid var(--ink);border-radius:var(--r);padding:0;max-width:min(620px,92vw);width:100%;
   background:var(--paper);color:var(--ink);box-shadow:0 24px 60px -20px rgba(0,0,0,.45)
 }
+dialog[open]{display:flex;flex-direction:column;max-height:92vh}
 dialog::backdrop{background:rgba(18,21,18,.55)}
 html:has(dialog[open]){overflow:hidden}
 .dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.35rem 1.5rem 1rem;border-bottom:1px solid var(--line);box-shadow:0 6px 12px -10px rgba(0,0,0,.25);position:relative;z-index:1}
@@ -222,14 +225,14 @@ html:has(dialog[open]){overflow:hidden}
 .dlg-head p{margin:0;font-size:.92rem;color:#4a5047}
 .dlg-close{background:none;border:1px solid var(--line);border-radius:var(--r);width:2.6rem;height:2.6rem;display:grid;place-items:center;font:400 1.1rem/1 var(--mono);cursor:pointer;color:var(--ink);flex:0 0 auto}
 .dlg-close:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.dlg-body{padding:1.35rem 1.5rem 1.6rem;max-height:min(72vh,660px);overflow:auto;scrollbar-width:thin;scrollbar-color:#9aa08f #eceee4}
+.dlg-body{padding:1.35rem 1.5rem 1.6rem;max-height:min(72vh,660px);overflow:auto;scrollbar-width:thin;scrollbar-color:#9aa08f #eceee4;flex:1 1 auto;min-height:0}
 .dlg-body h4{font:600 1rem/1.3 var(--font);letter-spacing:-.01em;color:var(--ink);margin:1.7rem 0 .5rem;padding-top:1.1rem;border-top:1px solid var(--line)}
 .dlg-body h4:first-child{margin-top:.2rem;padding-top:0;border-top:0}
 .dlg-body ul{display:grid;gap:.45rem}
 .dlg-body li{font-size:.95rem;line-height:1.6;padding-left:1.1rem;position:relative}
 .dlg-body li::before{content:"";position:absolute;left:0;top:.6em;width:.45rem;height:.45rem;background:var(--ink);opacity:.7}
 .dlg-body p{font-size:.97rem;line-height:1.66;max-width:60ch;color:#2b312b}
-.dlg-foot{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.3rem;padding-top:1rem;border-top:1px solid var(--line)}
+.dlg-foot{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;flex:0 0 auto;padding:.9rem 1.5rem;border-top:1px solid var(--line);background:var(--paper)}
 .dlg-foot .mono{color:var(--muted)}
 
 /* reveal */
@@ -370,12 +373,13 @@ html:has(dialog[open]){overflow:hidden}
         <p>Soluciones personalizadas de acuerdo a tus necesidades. Los servicios que aparecen a continuación son solo algunos de los que ofrecemos.</p>
       </div>
       <div class="svc reveal">
+        <p class="svc-group">Operación y datos</p>
         <article class="svc-item">
           <h3>Automatización de reportes</h3>
           <p>Consolidamos ventas, compras y stock desde tus archivos, y programamos el envío. Power Query, Apps Script o Python, según dónde estén tus datos.</p>
           <button class="link-plain open" type="button" data-dialog="d-svc-1" aria-label="Ver alcance: Automatización de reportes">Ver alcance</button>
         </article>
-        <article class="svc-item">
+        <article class="svc-item svc-item--right">
           <h3>Control de inventario y compras</h3>
           <p>Maestro de productos, punto de reposición, órdenes de compra y seguimiento. Para pymes que hoy controlan el stock de memoria o en planillas separadas.</p>
           <button class="link-plain open" type="button" data-dialog="d-svc-2" aria-label="Ver alcance: Control de inventario y compras">Ver alcance</button>
@@ -385,36 +389,38 @@ html:has(dialog[open]){overflow:hidden}
           <p>Ventas, margen, rotación y quiebres en un solo lugar. Power BI o Sheets, con los indicadores definidos junto a quienes los van a usar.</p>
           <button class="link-plain open" type="button" data-dialog="d-svc-3" aria-label="Ver alcance: Dashboards para toma de decisiones">Ver alcance</button>
         </article>
-        <article class="svc-item">
-          <h3>Asistentes de IA para tu equipo</h3>
-          <p>Consultas en Slack, Microsoft Teams o correo sobre procedimientos, fichas de producto y documentación interna. Responden con base en la documentación de la empresa, no con respuestas improvisadas.</p>
-          <button class="link-plain open" type="button" data-dialog="d-svc-4" aria-label="Ver alcance: Asistentes de IA para tu equipo">Ver alcance</button>
+        <article class="svc-item svc-item--right">
+          <h3>Automatización e integraciones</h3>
+          <p>Conectamos las herramientas que ya usan (Microsoft 365, formularios, planillas, ERP) para que la información pase de una a otra sin intervención. n8n, Make o Power Automate, según lo que tengan.</p>
+          <button class="link-plain open" type="button" data-dialog="d-svc-7" aria-label="Ver alcance: Automatización e integraciones">Ver alcance</button>
         </article>
+        <article class="svc-item svc-item--wide">
+          <h3>Documentación de procesos y manuales</h3>
+          <p>Levantamos cómo se hace hoy cada proceso crítico y lo dejamos escrito: pasos, responsables, controles y formatos. Sirve para capacitar, auditar y no depender de una sola persona.</p>
+          <button class="link-plain open" type="button" data-dialog="d-svc-9" aria-label="Ver alcance: Documentación de procesos y manuales">Ver alcance</button>
+        </article>
+        <p class="svc-group">Entorno y continuidad</p>
         <article class="svc-item">
           <h3>Microsoft 365 y colaboración</h3>
           <p>Usuarios, licencias, Teams, SharePoint, OneDrive y correo. Incluye migraciones desde Google Workspace o desde correos que ya nadie administra.</p>
           <button class="link-plain open" type="button" data-dialog="d-svc-5" aria-label="Ver alcance: Microsoft 365 y colaboración">Ver alcance</button>
         </article>
-        <article class="svc-item">
+        <article class="svc-item svc-item--right">
           <h3>Seguridad y continuidad operativa</h3>
           <p>Doble factor, contraseñas, respaldos y filtrado DNS; equipos lentos que se ordenan en vez de reemplazarse. Lo mínimo para que un incidente no detenga la operación.</p>
           <button class="link-plain open" type="button" data-dialog="d-svc-6" aria-label="Ver alcance: Seguridad y continuidad operativa">Ver alcance</button>
         </article>
         <article class="svc-item">
-          <h3>Automatización e integraciones</h3>
-          <p>Conectamos las herramientas que ya usan (Microsoft 365, formularios, planillas, ERP) para que la información pase de una a otra sin intervención. n8n, Make o Power Automate, según lo que tengan.</p>
-          <button class="link-plain open" type="button" data-dialog="d-svc-7" aria-label="Ver alcance: Automatización e integraciones">Ver alcance</button>
+          <h3>Asistentes de IA para tu equipo</h3>
+          <p>Consultas en Slack, Microsoft Teams o correo sobre procedimientos, fichas de producto y documentación interna. Responden con base en la documentación de la empresa, no con respuestas improvisadas.</p>
+          <button class="link-plain open" type="button" data-dialog="d-svc-4" aria-label="Ver alcance: Asistentes de IA para tu equipo">Ver alcance</button>
         </article>
-        <article class="svc-item">
+        <article class="svc-item svc-item--right">
           <h3>Capacitación para equipos</h3>
           <p>Talleres prácticos sobre las herramientas que ya usan: Excel, Power BI, Microsoft 365, Copilot y automatización, con ejercicios hechos sobre sus propios datos.</p>
           <button class="link-plain open" type="button" data-dialog="d-svc-8" aria-label="Ver alcance: Capacitación para equipos">Ver alcance</button>
         </article>
-        <article class="svc-item">
-          <h3>Documentación de procesos y manuales</h3>
-          <p>Levantamos cómo se hace hoy cada proceso crítico y lo dejamos escrito: pasos, responsables, controles y formatos. Sirve para capacitar, auditar y no depender de una sola persona.</p>
-          <button class="link-plain open" type="button" data-dialog="d-svc-9" aria-label="Ver alcance: Documentación de procesos y manuales">Ver alcance</button>
-        </article>
+        <p class="svc-group">Web</p>
         <article class="svc-item">
           <h3>Diseño y renovación web</h3>
           <p>Sitios claros y rápidos, pensados para que el visitante haga lo que importa: escribir o comprar. Diseño propio, con dominio, hosting y formulario incluidos en el alcance.</p>
@@ -578,8 +584,8 @@ html:has(dialog[open]){overflow:hidden}
     <p>Acceso de lectura a los archivos o al sistema, y una persona que hoy arme ese reporte.</p>
     <h4>Plazo típico</h4>
     <p>Una a dos semanas.</p>
-    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
   </div>
+  <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
 </dialog>
 
 <dialog id="d-svc-2" aria-labelledby="t-svc-2">
@@ -599,8 +605,8 @@ html:has(dialog[open]){overflow:hidden}
     <p>Historial de ventas y compras de 6 a 12 meses, y un responsable de bodega disponible una hora por semana.</p>
     <h4>Plazo típico</h4>
     <p>Cuatro a ocho semanas, según el estado de tus datos.</p>
-    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Visita a bodega incluida</span></div>
   </div>
+  <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Visita a bodega incluida</span></div>
 </dialog>
 
 <dialog id="d-svc-3" aria-labelledby="t-svc-3">
@@ -620,8 +626,8 @@ html:has(dialog[open]){overflow:hidden}
     <p>Las fuentes de datos actuales y una hora con la persona que hoy arma los números.</p>
     <h4>Plazo típico</h4>
     <p>Dos a cuatro semanas.</p>
-    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Incluye capacitación</span></div>
   </div>
+  <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Incluye capacitación</span></div>
 </dialog>
 
 <dialog id="d-svc-4" aria-labelledby="t-svc-4">
@@ -641,8 +647,8 @@ html:has(dialog[open]){overflow:hidden}
     <p>Los documentos internos que quieres que responda y un par de personas para probarlo.</p>
     <h4>Plazo típico</h4>
     <p>Dos a tres semanas.</p>
-    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Con pruebas incluidas</span></div>
   </div>
+  <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Con pruebas incluidas</span></div>
 </dialog>
 
 <dialog id="d-svc-5" aria-labelledby="t-svc-5">
@@ -662,8 +668,8 @@ html:has(dialog[open]){overflow:hidden}
     <p>La lista de personas y qué usa cada una, más el acceso de administrador del tenant.</p>
     <h4>Plazo típico</h4>
     <p>Una a tres semanas, con migración incluida según volumen.</p>
-    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin cortar el correo en el cambio</span></div>
   </div>
+  <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin cortar el correo en el cambio</span></div>
 </dialog>
 
 <dialog id="d-svc-6" aria-labelledby="t-svc-6">
@@ -683,8 +689,8 @@ html:has(dialog[open]){overflow:hidden}
     <p>Un inventario de accesos y equipos, aunque sea aproximado, y permiso para revisar uno de ellos.</p>
     <h4>Plazo típico</h4>
     <p>Una a dos semanas.</p>
-    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Incluye prueba de restauración</span></div>
   </div>
+  <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Incluye prueba de restauración</span></div>
 </dialog>
 
 
@@ -705,8 +711,8 @@ html:has(dialog[open]){overflow:hidden}
     <p>Accesos de prueba a las herramientas involucradas y una persona que conozca el proceso de punta a punta.</p>
     <h4>Plazo estimado</h4>
     <p>De dos a cuatro semanas por integración.</p>
-    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
   </div>
+  <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
 </dialog>
 
 <dialog id="d-svc-8" aria-labelledby="t-svc-8">
@@ -726,8 +732,8 @@ html:has(dialog[open]){overflow:hidden}
     <p>La lista de participantes con su rol, acceso a datos de ejemplo y una sala o conexión estable.</p>
     <h4>Plazo estimado</h4>
     <p>De dos a cuatro semanas, según cantidad de sesiones y grupos.</p>
-    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
   </div>
+  <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
 </dialog>
 
 <dialog id="d-svc-9" aria-labelledby="t-svc-9">
@@ -747,8 +753,8 @@ html:has(dialog[open]){overflow:hidden}
     <p>Una persona por proceso para entrevistar y acceso a los formatos que usan hoy.</p>
     <h4>Plazo estimado</h4>
     <p>De tres a seis semanas, según cuántos procesos entren en el alcance.</p>
-    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
   </div>
+  <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
 </dialog>
 
 <dialog id="d-svc-10" aria-labelledby="t-svc-10">
@@ -768,8 +774,8 @@ html:has(dialog[open]){overflow:hidden}
     <p>El material del negocio (logo, fotos, textos si existen) y una persona que apruebe contenidos.</p>
     <h4>Plazo estimado</h4>
     <p>De tres a cinco semanas, desde la aprobación de la estructura.</p>
-    <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
   </div>
+  <div class="dlg-foot"><a class="btn btn--sm" href="#contacto" data-close>Conversemos</a><span class="mono">Sin compromiso</span></div>
 </dialog>
 
 <!-- diálogos de planes -->
